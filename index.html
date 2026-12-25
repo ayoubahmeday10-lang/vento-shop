@@ -1,0 +1,2165 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VÉNTO CLASSIC</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', Arial, sans-serif;
+    background: #f7f5ef;
+    color: #242820;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.topbar {
+    background: #242820;
+    color: white;
+    text-align: center;
+    padding: 10px;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+header {
+    background: #f7f5ef;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid #ddd;
+}
+
+.navbar {
+    max-width: 1500px;
+    margin: auto;
+    padding: 22px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #a18b65;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #a18b65;
+}
+
+.panier {
+    border: 1px solid #242820;
+    padding: 12px 20px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.hero {
+    min-height: 580px;
+    background:
+        linear-gradient(90deg, #0009, #0002),
+        url('https://www.lashootingbox.com/sites/default/files/inline-images/S%C3%A9ance%20photo%20famille%20Milie%20Pix%281%29.jpg')
+        center/cover;
+    display: flex;
+    align-items: center;
+    padding: 8%;
+    color: white;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(50px, 7vw, 95px);
+    line-height: 1.1;
+    margin: 20px 0;
+}
+
+.hero p {
+    margin-bottom: 30px;
+    font-size: 17px;
+}
+
+.btn {
+    display: inline-block;
+    background: #242820;
+    color: white;
+    border: none;
+    padding: 15px 27px;
+    font-weight: bold;
+    font-size: 13px;
+    cursor: pointer;
+    transition: .3s;
+    text-align: center;
+}
+
+.btn:hover {
+    background: #a18b65;
+}
+
+.btn-white {
+    background: white;
+    color: #242820;
+}
+
+.container {
+    max-width: 1500px;
+    margin: auto;
+    padding: 0 5%;
+}
+
+.section {
+    padding-top: 80px;
+    padding-bottom: 40px;
+    scroll-margin-top: 110px;
+}
+
+.section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(34px, 4vw, 55px);
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #777;
+    margin-bottom: 35px;
+}
+
+.categories {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.category {
+    position: relative;
+    height: 420px;
+    overflow: hidden;
+}
+
+.category img {
+    height: 100%;
+    transition: .5s;
+}
+
+.category:hover img {
+    transform: scale(1.06);
+}
+
+.category::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent 40%, #0009);
+}
+
+.category-text {
+    position: absolute;
+    bottom: 30px;
+    left: 30px;
+    color: white;
+    z-index: 1;
+}
+
+.category-text h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.product {
+    min-width: 0;
+}
+
+.product-image {
+    display: block;
+    overflow: hidden;
+    background: #e9e4d9;
+    cursor: pointer;
+}
+
+.product-image img {
+    height: 350px;
+    transition: .5s;
+}
+
+.product:hover img {
+    transform: scale(1.05);
+}
+
+.product h3 {
+    font-size: 17px;
+    margin: 15px 0 7px;
+}
+
+.product p {
+    color: #777;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.product strong {
+    font-size: 17px;
+}
+
+.voir-produit {
+    display: block;
+    font-size: 12px;
+    font-weight: bold;
+    text-decoration: underline;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #ddd;
+}
+
+.banner {
+    background: #242820;
+    color: white;
+    text-align: center;
+    padding: 80px 20px;
+    margin-top: 70px;
+}
+
+.banner h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px, 6vw, 70px);
+    margin-bottom: 15px;
+}
+
+.banner p {
+    color: #ccc;
+}
+
+/* PAGES INTERNES */
+
+.page {
+    display: none;
+    max-width: 1250px;
+    margin: auto;
+    padding: 45px 5%;
+    min-height: 65vh;
+    scroll-margin-top: 100px;
+}
+
+.page:target {
+    display: block;
+}
+
+body:has(.page:target) .homepage {
+    display: none;
+}
+
+.page h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 45px;
+    margin-bottom: 20px;
+}
+
+.back {
+    display: inline-block;
+    margin-bottom: 30px;
+    color: #777;
+    font-size: 13px;
+}
+
+
+
+.fiche-grille {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 55px;
+    align-items: start;
+}
+
+.photo-principale {
+    overflow: hidden;
+    background: #e9e4d9;
+}
+
+.photo-principale img {
+    height: 540px;
+    transition: transform .4s;
+}
+
+.photo-principale:hover img {
+    transform: scale(1.4);
+}
+
+.fiche-info .categorie-label {
+    color: #888;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.fiche-info h1 {
+    margin: 15px 0;
+}
+
+.prix-detail {
+    font-size: 28px;
+    color: #a18b65;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.description-detail {
+    line-height: 1.9;
+    color: #666;
+    margin-bottom: 25px;
+}
+
+.fiche-info label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin: 18px 0 8px;
+}
+
+.fiche-info select,
+.fiche-info input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ccc;
+    background: white;
+    font: inherit;
+}
+
+.stock {
+    color: #27834a;
+    font-weight: bold;
+    margin: 22px 0;
+}
+
+.fiche-info .btn {
+    width: 100%;
+    margin-top: 12px;
+}
+
+.avantages {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 20px;
+    background: #e9e4d9;
+    padding: 25px;
+    margin-top: 50px;
+    font-size: 13px;
+}
+
+.suggestions,
+.avis {
+    margin-top: 45px;
+    padding-top: 25px;
+    border-top: 1px solid #ddd;
+}
+
+.suggestions h2,
+.avis h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.suggestions-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.suggestions-grid img {
+    height: 190px;
+}
+
+.suggestions-grid h3 {
+    margin: 10px 0;
+    font-size: 15px;
+}
+
+.avis p {
+    color: #777;
+    line-height: 1.8;
+}
+
+.formulaire {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+ 
+.champ {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.champ label {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.champ input,
+.champ select,
+.champ textarea {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #ccc;
+    background: white;
+    font: inherit;
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+.formulaire button {
+    grid-column: 1 / -1;
+}
+
+.note {
+    color: #777;
+    font-size: 12px;
+    margin-top: 20px;
+    line-height: 1.8;
+}
+
+.compte {
+    max-width: 550px;
+}
+
+.compte form {
+    background: white;
+    border: 1px solid #e5e0d6;
+    padding: 30px;
+}
+
+.compte .champ {
+    margin-bottom: 18px;
+}
+
+.compte .btn {
+    width: 100%;
+}
+
+.compte p {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.compte p a {
+    color: #a18b65;
+    font-weight: bold;
+}
+
+footer {
+    background: #242820;
+    color: white;
+    padding: 60px 5% 25px;
+    margin-top: 70px;
+}
+
+.footer-content {
+    max-width: 1450px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.footer-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+}
+
+.footer-content p {
+    color: #aaa;
+    margin-top: 15px;
+}
+
+.footer-links a {
+    display: block;
+    color: #aaa;
+    margin: 12px 0;
+}
+
+.copyright {
+    max-width: 1450px;
+    margin: 50px auto 0;
+    padding-top: 20px;
+    border-top: 1px solid #555;
+    font-size: 12px;
+    color: #aaa;
+}
+
+@media (max-width: 1000px) {
+    .products {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .categories {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .navbar {
+        flex-direction: column;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero {
+        min-height: 450px;
+        padding: 50px 6%;
+    }
+
+    .hero h1 {
+        font-size: 52px;
+    }
+
+    .categories,
+    .fiche-grille {
+        grid-template-columns: 1fr;
+    }
+
+    .category {
+        height: 330px;
+    }
+
+    .products {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 13px;
+    }
+
+    .product-image img {
+        height: 230px;
+    }
+
+    .product h3 {
+        font-size: 14px;
+    }
+
+    .product p,
+    .product strong {
+        font-size: 12px;
+    }
+
+    .photo-principale img {
+        height: 400px;
+    }
+
+    .formulaire {
+        grid-template-columns: 1fr;
+    }
+
+    .full,
+    .formulaire button {
+        grid-column: auto;
+    }
+
+    .suggestions-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-content {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+    TIMELESS STYLE — NEW COLLECTION 2026
+</div>
+
+<header>
+    <div class="navbar">
+        <a href="#home" class="logo">VÉN<span>TO.</span></a>
+
+        <nav>
+            <a href="#home">ACCUEIL</a>
+            <a href="#homme">HOMME</a>
+            <a href="#femme">FEMME</a>
+            <a href="#enfant">ENFANT</a>
+        </nav>
+
+        <div>
+            <a href="#inscription" class="panier">MON COMPTE</a>
+            <a href="#panier" class="panier">PANIER ↗</a>
+        </div>
+    </div>
+</header>
+
+<main>
+
+<div class="homepage" id="home">
+
+    <section class="hero">
+        <div>
+            <p>THE CLASSIC COLLECTION</p>
+            <h1>TIMELESS<br>ELEGANCE.</h1>
+            <p>Des pièces classiques pour un style intemporel.</p>
+            <a href="#homme" class="btn btn-white">
+                DÉCOUVRIR LA COLLECTION ↗
+            </a>
+        </div>
+    </section>
+
+
+
+    <section class="section container">
+        <h2>Nos collections</h2>
+        <p class="subtitle">Une élégance pour chaque génération.</p>
+
+        <div class="categories">
+
+            <a href="#homme" class="category">
+                <img src="Costume Bleu Marine.jpg.jpeg" alt="Mode homme">
+                <div class="category-text">
+                    <h3>HOMME</h3>
+                    <p>Découvrir ↗</p>
+                </div>
+            </a>
+
+            <a href="#femme" class="category">
+                <img src="Robe Bordeaux.jpg.jpeg" alt="Mode femme">
+                <div class="category-text">
+                    <h3>FEMME</h3>
+                    <p>Découvrir ↗</p>
+                </div>
+            </a>
+
+            <a href="#enfant" class="category">
+                <img src="Mini Blazer.jpg.jpeg" alt="Mode enfant">
+                <div class="category-text">
+                    <h3>ENFANT</h3>
+                    <p>Découvrir ↗</p>
+                </div>
+            </a>
+
+        </div>
+    </section>
+
+    <section class="section container" id="homme">
+        <h2>Collection Homme</h2>
+        <p class="subtitle">
+            L'élégance masculine dans chaque détail.
+        </p>
+
+        <div class="products">
+
+            <article class="product">
+                <a href="#detail-p1" class="product-image">
+                    <img src="Blazer Classicc.jpg.jpeg" alt="Blazer Classic">
+                </a>
+                <h3>Blazer Classic</h3>
+                <p>Homme / Veste</p>
+                <strong>899 DH</strong>
+                <a href="#detail-p1" class="voir-produit">
+                    VOIR LE PRODUIT ↗
+                </a>
+            </article>
+
+            <article class="product">
+                <a href="#detail-p2" class="product-image">
+                    <img src="Chemise Oxford.jpg.jpeg" alt="Chemise Oxford">
+                </a>
+                <h3>Chemise Oxford</h3>
+                <p>Homme / Chemise</p>
+                <strong>299 DH</strong>
+                <a href="#detail-p2" class="voir-produit">
+                    VOIR LE PRODUIT ↗
+                </a>
+            </article>
+
+            <article class="product">
+                <a href="#detail-p3" class="product-image">
+                    <img src="Pantalon Tailored.jpg.jpeg" alt="Pantalon">
+                </a>
+                <h3>Pantalon Tailored</h3>
+                <p>Homme / Pantalon</p>
+                <strong>449 DH</strong>
+                <a href="#detail-p3" class="voir-produit">
+                    VOIR LE PRODUIT ↗
+                </a>
+            </article>
+
+            <article class="product">
+                <a href="#detail-p4" class="product-image">
+                    <img src="Mocassins Leather.jpg.jpeg" alt="Mocassins">
+                </a>
+                <h3>Mocassins Leather</h3>
+                <p>Homme / Chaussures</p>
+                <strong>699 DH</strong>
+                <a href="#detail-p4" class="voir-produit">
+                    VOIR LE PRODUIT ↗
+                </a>
+            </article>
+
+            <article class="product">
+                <a href="#detail-p5" class="product-image">
+                    <img src="Chelsea Boots.jpg.jpeg" alt="Chelsea Boots">
+                </a>
+                <h3>Chelsea Boots</h3>
+                <p>Homme / Chaussures</p>
+                <strong>799 DH</strong>
+                <a href="#detail-p5" class="voir-produit">
+                    VOIR LE PRODUIT ↗
+                </a>
+            </article>
+
+            <article class="product">
+                <a href="#detail-p6" class="product-image">
+                    <img src="Pull Essential.jpg.jpeg" alt="Pull Essential">
+                </a>
+                <h3>Pull Essential</h3>
+                <p>Homme / Maille</p>
+                <strong>399 DH</strong>
+                <a href="#detail-p6" class="voir-produit">
+                    VOIR LE PRODUIT ↗
+                </a>
+            </article>
+
+            <article class="product">
+                <a href="#detail-p7" class="product-image">
+                    <img src="Sneakers Minimal.jpg.jpeg" alt="Sneakers">
+                </a>
+                <h3>Sneakers Minimal</h3>
+                <p>Homme / Chaussures</p>
+                <strong>549 DH</strong>
+                <a href="#detail-p7" class="voir-produit">
+                    VOIR LE PRODUIT ↗
+                </a>
+            </article>
+
+            <article class="product">
+                <a href="#detail-p8" class="product-image">
+                    <img src="Veste Suède.jpg.jpeg" alt="Veste Suède">
+                </a>
+                <h3>Veste Suède</h3>
+                <p>Homme / Manteau</p>
+                <strong>1199 DH</strong>
+                <a href="#detail-p8" class="voir-produit">
+                    VOIR LE PRODUIT ↗
+                </a>
+            </article>
+
+        </div>
+    </section>
+
+    <section class="banner">
+        <h2>THE ART OF<br>DRESSING WELL.</h2>
+        <p>Des essentiels pensés pour durer.</p>
+    </section>
+
+
+    <section class="section container" id="femme">
+        <h2>Collection Femme</h2>
+        <p class="subtitle">
+            Des pièces élégantes et intemporelles.
+        </p>
+
+        <div class="products">
+
+            <article class="product">
+                <a href="#detail-p9" class="product-image">
+                    <img src="Robe Élégante.jpg.jpeg" alt="Robe">
+                </a>
+                <h3>Robe Élégante</h3>
+                <p>Femme / Mode</p>
+                <strong>799 DH</strong>
+                <a href="#detail-p9" class="voir-produit">
+                    VOIR LE PRODUIT ↗
+                </a>
+            </article>
+
+            <article class="product">
+                <a href="#detail-p10" class="product-image">
+                    <img src="Manteau Élégance.jpg.jpeg" alt="Manteau">
+                </a>
+                <h3>Manteau Élégance</h3>
+                <p>Femme / Manteau</p>
+                <strong>599 DH</strong>
+                <a href="#detail-p10" class="voir-produit">
+                    VOIR LE PRODUIT ↗
+                </a>
+            </article>
+
+            <article class="product">
+                <a href="#detail-p11" class="product-image">
+                    <img src="Ensemble Chic.jpg.jpeg" alt="Ensemble">
+                </a>
+                <h3>Ensemble Chic</h3>
+                <p>Femme / Ensemble</p>
+                <strong>899 DH</strong>
+                <a href="#detail-p11" class="voir-produit">
+                    VOIR LE PRODUIT ↗
+                </a>
+            </article>
+
+            <article class="product">
+                <a href="#detail-p12" class="product-image">
+                    <img src="Sac Signature.jpg.jpeg" alt="Sac">
+                </a>
+                <h3>Sac Signature</h3>
+                <p>Femme / Accessoire</p>
+                <strong>649 DH</strong>
+                <a href="#detail-p12" class="voir-produit">
+                    VOIR LE PRODUIT ↗
+                </a>
+            </article>
+
+            <article class="product">
+                <a href="#detail-p13" class="product-image">
+                    <img src="Escarpins Classic.jpg.jpeg" alt="Escarpins">
+                </a>
+                <h3>Escarpins Classic</h3>
+                <p>Femme / Chaussures</p>
+                <strong>699 DH</strong>
+                <a href="#detail-p13" class="voir-produit">
+                    VOIR LE PRODUIT ↗
+                </a>
+            </article>
+
+            <article class="product">
+                <a href="#detail-p14" class="product-image">
+                    <img src="Sneakers Premium.jpg.jpeg" alt="Sneakers">
+                </a>
+                <h3>Sneakers Premium</h3>
+                <p>Femme / Chaussures</p>
+                <strong>499 DH</strong>
+                <a href="#detail-p14" class="voir-produit">
+                    VOIR LE PRODUIT ↗
+                </a>
+            </article>
+
+            <article class="product">
+                <a href="#detail-p15" class="product-image">
+                    <img src="Manteau Élégancee.jpg.jpeg" alt="Manteau">
+                </a>
+                <h3>Manteau Élégance</h3>
+                <p>Femme / Manteau</p>
+                <strong>1099 DH</strong>
+                <a href="#detail-p15" class="voir-produit">
+                    VOIR LE PRODUIT ↗
+                </a>
+            </article>
+
+            <article class="product">
+                <a href="#detail-p16" class="product-image">
+                    <img src="Chemisier Satin.jpg.jpeg" alt="Chemisier">
+                </a>
+                <h3>Chemisier Satin</h3>
+                <p>Femme / Chemisier</p>
+                <strong>349 DH</strong>
+                <a href="#detail-p16" class="voir-produit">
+                    VOIR LE PRODUIT ↗
+                </a>
+            </article>
+
+        </div>
+    </section>
+
+
+    <section class="section container" id="enfant">
+        <h2>Collection Enfant</h2>
+        <p class="subtitle">
+            Des tenues élégantes pour les petits.
+        </p>
+
+        <div class="products">
+
+            <article class="product">
+                <a href="#detail-p17" class="product-image">
+                    <img src="Pull Mini Classic.jpg.jpeg" alt="Pull">
+                </a>
+                <h3>Pull Mini Classic</h3>
+                <p>Enfant / Pull</p>
+                <strong>199 DH</strong>
+                <a href="#detail-p17" class="voir-produit">
+                    VOIR LE PRODUIT ↗
+                </a>
+            </article>
+
+            <article class="product">
+                <a href="#detail-p18" class="product-image">
+                    <img src="Kids Mocassins.jpg.jpeg" alt="Mocassins">
+                </a>
+                <h3>Kids Mocassins</h3>
+                <p>Enfant / Chaussures</p>
+                <strong>349 DH</strong>
+                <a href="#detail-p18" class="voir-produit">
+                    VOIR LE PRODUIT ↗
+                </a>
+            </article>
+
+            <article class="product">
+                <a href="#detail-p19" class="product-image">
+                    <img src="Robe Princesse.jpg.jpeg" alt="Robe">
+                </a>
+                <h3>Robe Princesse</h3>
+                <p>Enfant / Robe</p>
+                <strong>299 DH</strong>
+                <a href="#detail-p19" class="voir-produit">
+                    VOIR LE PRODUIT ↗
+                </a>
+            </article>
+
+            <article class="product">
+                <a href="#detail-p20" class="product-image">
+                    <img src="Mini Jacket.jpg.jpeg" alt="Veste">
+                </a>
+                <h3>Mini Jacket</h3>
+                <p>Enfant / Veste</p>
+                <strong>399 DH</strong>
+                <a href="#detail-p20" class="voir-produit">
+                    VOIR LE PRODUIT ↗
+                </a>
+            </article>
+
+        </div>
+    </section>
+
+</div>
+
+
+<section class="page" id="detail-p1">
+    <a href="#homme" class="back">← RETOUR AUX PRODUITS</a>
+
+    <div class="fiche-grille">
+        <div class="photo-principale">
+            <img src="Blazer Classicc.jpg.jpeg" alt="Blazer Classic">
+        </div>
+
+        <div class="fiche-info">
+            <p class="categorie-label">HOMME / VESTE</p>
+            <h1>Blazer Classic</h1>
+            <p class="prix-detail">899 DH</p>
+
+            <p class="description-detail">
+                Blazer classique avec une coupe élégante.
+                Parfait pour les occasions spéciales
+                et les tenues habillées.
+            </p>
+
+            <label>Taille</label>
+            <select>
+                <option>S</option>
+                <option>M</option>
+                <option>L</option>
+                <option>XL</option>
+            </select>
+
+            <label>Couleur</label>
+            <select>
+                <option>Noir</option>
+                <option>Bleu marine</option>
+                <option>Gris</option>
+            </select>
+
+            <label>Quantité</label>
+            <input type="number" min="1" value="1">
+
+            <p class="stock">✓ Disponible (démo)</p>
+
+            <a href="#panier" class="btn">AJOUTER AU PANIER ↗</a>
+            <a href="#commande" class="btn">ACHETER MAINTENANT ↗</a>
+        </div>
+    </div>
+
+    <div class="avantages">
+        <span>🚚 Livraison disponible</span>
+        <span>↩ Retours selon conditions</span>
+        <span>🔒 Commande de démonstration</span>
+    </div>
+
+    <div class="suggestions">
+        <h2>Vous aimerez aussi</h2>
+        <div class="suggestions-grid">
+            <a href="#detail-p2">
+                <img src="Chemise Oxford.jpg.jpeg" alt="Chemise">
+                <h3>Chemise Oxford</h3>
+                <p>299 DH</p>
+            </a>
+            <a href="#detail-p3">
+                <img src="Pantalon Tailored.jpg.jpeg" alt="Pantalon">
+                <h3>Pantalon Tailored</h3>
+                <p>449 DH</p>
+            </a>
+            <a href="#detail-p4">
+                <img src="Mocassins Leather.jpg.jpeg" alt="Mocassins">
+                <h3>Mocassins Leather</h3>
+                <p>699 DH</p>
+            </a>
+        </div>
+    </div>
+
+    <div class="avis">
+        <h2>Avis clients</h2>
+        <p>Aucun avis pour le moment.</p>
+    </div>
+</section>
+
+<section class="page" id="detail-p2">
+    <a href="#homme" class="back">← RETOUR AUX PRODUITS</a>
+    <div class="fiche-grille">
+        <div class="photo-principale">
+            <img src="Chemise Oxford.jpg.jpeg" alt="Chemise Oxford">
+        </div>
+        <div class="fiche-info">
+            <p class="categorie-label">HOMME / CHEMISE</p>
+            <h1>Chemise Oxford</h1>
+            <p class="prix-detail">299 DH</p>
+            <p class="description-detail">
+                Chemise classique, confortable et élégante.
+                Idéale pour une tenue quotidienne ou habillée.
+            </p>
+            <label>Taille</label>
+            <select>
+                <option>S</option><option>M</option>
+                <option>L</option><option>XL</option>
+            </select>
+            <label>Couleur</label>
+            <select>
+                <option>Blanc</option><option>Bleu</option>
+                <option>Noir</option>
+            </select>
+            <label>Quantité</label>
+            <input type="number" min="1" value="1">
+            <p class="stock">✓ Disponible (démo)</p>
+            <a href="#panier" class="btn">AJOUTER AU PANIER ↗</a>
+            <a href="#commande" class="btn">ACHETER MAINTENANT ↗</a>
+        </div>
+    </div>
+    <div class="avantages">
+        <span>🚚 Livraison disponible</span>
+        <span>↩ Retours selon conditions</span>
+        <span>🔒 Commande de démonstration</span>
+    </div>
+    <div class="suggestions">
+        <h2>Vous aimerez aussi</h2>
+        <a href="#detail-p1">Blazer Classic — 899 DH ↗</a>
+    </div>
+    <div class="avis">
+        <h2>Avis clients</h2>
+        <p>Aucun avis pour le moment.</p>
+    </div>
+</section>
+
+<section class="page" id="detail-p3">
+    <a href="#homme" class="back">← RETOUR AUX PRODUITS</a>
+    <div class="fiche-grille">
+        <div class="photo-principale">
+            <img src="Pantalon Tailored.jpg.jpeg" alt="Pantalon">
+        </div>
+        <div class="fiche-info">
+            <p class="categorie-label">HOMME / PANTALON</p>
+            <h1>Pantalon Tailored</h1>
+            <p class="prix-detail">449 DH</p>
+            <p class="description-detail">
+                Pantalon habillé à coupe droite,
+                avec un style classique et moderne.
+            </p>
+            <label>Taille</label>
+            <select>
+                <option>38</option><option>40</option>
+                <option>42</option><option>44</option>
+            </select>
+            <label>Couleur</label>
+            <select>
+                <option>Noir</option><option>Gris</option>
+                <option>Beige</option>
+            </select>
+            <label>Quantité</label>
+            <input type="number" min="1" value="1">
+            <p class="stock">✓ Disponible (démo)</p>
+            <a href="#panier" class="btn">AJOUTER AU PANIER ↗</a>
+            <a href="#commande" class="btn">ACHETER MAINTENANT ↗</a>
+        </div>
+    </div>
+    <div class="avantages">
+        <span>🚚 Livraison disponible</span>
+        <span>↩ Retours selon conditions</span>
+        <span>🔒 Commande de démonstration</span>
+    </div>
+    <div class="suggestions">
+        <h2>Vous aimerez aussi</h2>
+        <a href="#detail-p1">Blazer Classic — 899 DH ↗</a>
+    </div>
+    <div class="avis">
+        <h2>Avis clients</h2>
+        <p>Aucun avis pour le moment.</p>
+    </div>
+</section>
+
+<section class="page" id="detail-p4">
+    <a href="#homme" class="back">← RETOUR AUX PRODUITS</a>
+    <div class="fiche-grille">
+        <div class="photo-principale">
+            <img src="Mocassins Leather.jpg.jpeg" alt="Mocassins">
+        </div>
+        <div class="fiche-info">
+            <p class="categorie-label">HOMME / CHAUSSURES</p>
+            <h1>Mocassins Leather</h1>
+            <p class="prix-detail">699 DH</p>
+            <p class="description-detail">
+                Mocassins élégants au style classique
+                pour compléter une tenue habillée.
+            </p>
+            <label>Pointure</label>
+            <select>
+                <option>39</option><option>40</option>
+                <option>41</option><option>42</option>
+                <option>43</option>
+            </select>
+            <label>Couleur</label>
+            <select>
+                <option>Noir</option><option>Marron</option>
+            </select>
+            <label>Quantité</label>
+            <input type="number" min="1" value="1">
+            <p class="stock">✓ Disponible (démo)</p>
+            <a href="#panier" class="btn">AJOUTER AU PANIER ↗</a>
+            <a href="#commande" class="btn">ACHETER MAINTENANT ↗</a>
+        </div>
+    </div>
+    <div class="avantages">
+        <span>🚚 Livraison disponible</span>
+        <span>↩ Retours selon conditions</span>
+        <span>🔒 Commande de démonstration</span>
+    </div>
+    <div class="suggestions">
+        <h2>Vous aimerez aussi</h2>
+        <a href="#detail-p5">Chelsea Boots — 799 DH ↗</a>
+    </div>
+    <div class="avis">
+        <h2>Avis clients</h2>
+        <p>Aucun avis pour le moment.</p>
+    </div>
+</section>
+
+<section class="page" id="detail-p5">
+    <a href="#homme" class="back">← RETOUR AUX PRODUITS</a>
+    <div class="fiche-grille">
+        <div class="photo-principale">
+            <img src="Chelsea Boots.jpg.jpeg" alt="Chelsea Boots">
+        </div>
+        <div class="fiche-info">
+            <p class="categorie-label">HOMME / CHAUSSURES</p>
+            <h1>Chelsea Boots</h1>
+            <p class="prix-detail">799 DH</p>
+            <p class="description-detail">
+                Bottines élégantes au style intemporel.
+            </p>
+            <label>Pointure</label>
+            <select>
+                <option>39</option><option>40</option>
+                <option>41</option><option>42</option>
+                <option>43</option>
+            </select>
+            <label>Couleur</label>
+            <select>
+                <option>Noir</option><option>Marron</option>
+            </select>
+            <label>Quantité</label>
+            <input type="number" min="1" value="1">
+            <p class="stock">✓ Disponible (démo)</p>
+            <a href="#panier" class="btn">AJOUTER AU PANIER ↗</a>
+            <a href="#commande" class="btn">ACHETER MAINTENANT ↗</a>
+        </div>
+    </div>
+    <div class="avantages">
+        <span>🚚 Livraison disponible</span>
+        <span>↩ Retours selon conditions</span>
+        <span>🔒 Commande de démonstration</span>
+    </div>
+    <div class="suggestions">
+        <h2>Vous aimerez aussi</h2>
+        <a href="#detail-p4">Mocassins Leather — 699 DH ↗</a>
+    </div>
+    <div class="avis">
+        <h2>Avis clients</h2>
+        <p>Aucun avis pour le moment.</p>
+    </div>
+</section>
+
+<section class="page" id="detail-p6">
+    <a href="#homme" class="back">← RETOUR AUX PRODUITS</a>
+    <div class="fiche-grille">
+        <div class="photo-principale">
+            <img src="Pull Essential.jpg.jpeg" alt="Pull Essential">
+        </div>
+        <div class="fiche-info">
+            <p class="categorie-label">HOMME / MAILLE</p>
+            <h1>Pull Essential</h1>
+            <p class="prix-detail">399 DH</p>
+            <p class="description-detail">
+                Pull confortable pour les journées fraîches.
+            </p>
+            <label>Taille</label>
+            <select>
+                <option>S</option><option>M</option>
+                <option>L</option><option>XL</option>
+            </select>
+            <label>Couleur</label>
+            <select>
+                <option>Beige</option><option>Noir</option>
+                <option>Gris</option>
+            </select>
+            <label>Quantité</label>
+            <input type="number" min="1" value="1">
+            <p class="stock">✓ Disponible (démo)</p>
+            <a href="#panier" class="btn">AJOUTER AU PANIER ↗</a>
+            <a href="#commande" class="btn">ACHETER MAINTENANT ↗</a>
+        </div>
+    </div>
+    <div class="avantages">
+        <span>🚚 Livraison disponible</span>
+        <span>↩ Retours selon conditions</span>
+        <span>🔒 Commande de démonstration</span>
+    </div>
+    <div class="suggestions">
+        <h2>Vous aimerez aussi</h2>
+        <a href="#detail-p8">Veste Suède — 1199 DH ↗</a>
+    </div>
+    <div class="avis">
+        <h2>Avis clients</h2>
+        <p>Aucun avis pour le moment.</p>
+    </div>
+</section>
+
+<section class="page" id="detail-p7">
+    <a href="#homme" class="back">← RETOUR AUX PRODUITS</a>
+    <div class="fiche-grille">
+        <div class="photo-principale">
+            <img src="Sneakers Minimal.jpg.jpeg" alt="Sneakers">
+        </div>
+        <div class="fiche-info">
+            <p class="categorie-label">HOMME / CHAUSSURES</p>
+            <h1>Sneakers Minimal</h1>
+            <p class="prix-detail">549 DH</p>
+            <p class="description-detail">
+                Sneakers minimalistes pour un look moderne.
+            </p>
+            <label>Pointure</label>
+            <select>
+                <option>39</option><option>40</option>
+                <option>41</option><option>42</option>
+                <option>43</option>
+            </select>
+            <label>Couleur</label>
+            <select>
+                <option>Blanc</option><option>Noir</option>
+            </select>
+            <label>Quantité</label>
+            <input type="number" min="1" value="1">
+            <p class="stock">✓ Disponible (démo)</p>
+            <a href="#panier" class="btn">AJOUTER AU PANIER ↗</a>
+            <a href="#commande" class="btn">ACHETER MAINTENANT ↗</a>
+        </div>
+    </div>
+    <div class="avantages">
+        <span>🚚 Livraison disponible</span>
+        <span>↩ Retours selon conditions</span>
+        <span>🔒 Commande de démonstration</span>
+    </div>
+    <div class="suggestions">
+        <h2>Vous aimerez aussi</h2>
+        <a href="#detail-p4">Mocassins Leather — 699 DH ↗</a>
+    </div>
+    <div class="avis">
+        <h2>Avis clients</h2>
+        <p>Aucun avis pour le moment.</p>
+    </div>
+</section>
+
+<section class="page" id="detail-p8">
+    <a href="#homme" class="back">← RETOUR AUX PRODUITS</a>
+    <div class="fiche-grille">
+        <div class="photo-principale">
+            <img src="Veste Suède.jpg.jpeg" alt="Veste Suède">
+        </div>
+        <div class="fiche-info">
+            <p class="categorie-label">HOMME / MANTEAU</p>
+            <h1>Veste Suède</h1>
+            <p class="prix-detail">1199 DH</p>
+            <p class="description-detail">
+                Veste classique pour un look élégant.
+            </p>
+            <label>Taille</label>
+            <select>
+                <option>S</option><option>M</option>
+                <option>L</option><option>XL</option>
+            </select>
+            <label>Couleur</label>
+            <select>
+                <option>Marron</option><option>Beige</option>
+                <option>Noir</option>
+            </select>
+            <label>Quantité</label>
+            <input type="number" min="1" value="1">
+            <p class="stock">✓ Disponible (démo)</p>
+            <a href="#panier" class="btn">AJOUTER AU PANIER ↗</a>
+            <a href="#commande" class="btn">ACHETER MAINTENANT ↗</a>
+        </div>
+    </div>
+    <div class="avantages">
+        <span>🚚 Livraison disponible</span>
+        <span>↩ Retours selon conditions</span>
+        <span>🔒 Commande de démonstration</span>
+    </div>
+    <div class="suggestions">
+        <h2>Vous aimerez aussi</h2>
+        <a href="#detail-p6">Pull Essential — 399 DH ↗</a>
+    </div>
+    <div class="avis">
+        <h2>Avis clients</h2>
+        <p>Aucun avis pour le moment.</p>
+    </div>
+</section>
+
+<section class="page" id="detail-p9">
+    <a href="#femme" class="back">← RETOUR AUX PRODUITS</a>
+    <div class="fiche-grille">
+        <div class="photo-principale">
+            <img src="Robe Élégante.jpg.jpeg" alt="Robe">
+        </div>
+        <div class="fiche-info">
+            <p class="categorie-label">FEMME / MODE</p>
+            <h1>Robe Élégante</h1>
+            <p class="prix-detail">799 DH</p>
+            <p class="description-detail">
+                Pièce élégante pour les occasions spéciales.
+            </p>
+            <label>Taille</label>
+            <select>
+                <option>S</option><option>M</option>
+                <option>L</option>
+            </select>
+            <label>Couleur</label>
+            <select>
+                <option>Noir</option><option>Bordeaux</option>
+            </select>
+            <label>Quantité</label>
+            <input type="number" min="1" value="1">
+            <p class="stock">✓ Disponible (démo)</p>
+            <a href="#panier" class="btn">AJOUTER AU PANIER ↗</a>
+            <a href="#commande" class="btn">ACHETER MAINTENANT ↗</a>
+        </div>
+    </div>
+    <div class="avantages">
+        <span>🚚 Livraison disponible</span>
+        <span>↩ Retours selon conditions</span>
+        <span>🔒 Commande de démonstration</span>
+    </div>
+    <div class="suggestions">
+        <h2>Vous aimerez aussi</h2>
+        <a href="#detail-p11">Ensemble Chic — 899 DH ↗</a>
+    </div>
+    <div class="avis">
+        <h2>Avis clients</h2>
+        <p>Aucun avis pour le moment.</p>
+    </div>
+</section>
+
+<section class="page" id="detail-p10">
+    <a href="#femme" class="back">← RETOUR AUX PRODUITS</a>
+    <div class="fiche-grille">
+        <div class="photo-principale">
+            <img src="Manteau Élégance.jpg.jpeg" alt="Manteau">
+        </div>
+        <div class="fiche-info">
+            <p class="categorie-label">FEMME / MANTEAU</p>
+            <h1>Manteau Élégance</h1>
+            <p class="prix-detail">599 DH</p>
+            <p class="description-detail">
+                Manteau élégant au style classique.
+            </p>
+            <label>Taille</label>
+            <select>
+                <option>S</option><option>M</option>
+                <option>L</option>
+            </select>
+            <label>Couleur</label>
+            <select>
+                <option>Noir</option><option>Beige</option>
+            </select>
+            <label>Quantité</label>
+            <input type="number" min="1" value="1">
+            <p class="stock">✓ Disponible (démo)</p>
+            <a href="#panier" class="btn">AJOUTER AU PANIER ↗</a>
+            <a href="#commande" class="btn">ACHETER MAINTENANT ↗</a>
+        </div>
+    </div>
+    <div class="avantages">
+        <span>🚚 Livraison disponible</span>
+        <span>↩ Retours selon conditions</span>
+        <span>🔒 Commande de démonstration</span>
+    </div>
+    <div class="suggestions">
+        <h2>Vous aimerez aussi</h2>
+        <a href="#detail-p15">Manteau Élégance — 1099 DH ↗</a>
+    </div>
+    <div class="avis">
+        <h2>Avis clients</h2>
+        <p>Aucun avis pour le moment.</p>
+    </div>
+</section>
+
+<section class="page" id="detail-p11">
+    <a href="#femme" class="back">← RETOUR AUX PRODUITS</a>
+    <div class="fiche-grille">
+        <div class="photo-principale">
+            <img src="Ensemble Chic.jpg.jpeg" alt="Ensemble">
+        </div>
+        <div class="fiche-info">
+            <p class="categorie-label">FEMME / ENSEMBLE</p>
+            <h1>Ensemble Chic</h1>
+            <p class="prix-detail">899 DH</p>
+            <p class="description-detail">
+                Ensemble moderne et élégant.
+            </p>
+            <label>Taille</label>
+            <select>
+                <option>S</option><option>M</option>
+                <option>L</option>
+            </select>
+            <label>Couleur</label>
+            <select>
+                <option>Beige</option><option>Noir</option>
+            </select>
+            <label>Quantité</label>
+            <input type="number" min="1" value="1">
+            <p class="stock">✓ Disponible (démo)</p>
+            <a href="#panier" class="btn">AJOUTER AU PANIER ↗</a>
+            <a href="#commande" class="btn">ACHETER MAINTENANT ↗</a>
+        </div>
+    </div>
+    <div class="avantages">
+        <span>🚚 Livraison disponible</span>
+        <span>↩ Retours selon conditions</span>
+        <span>🔒 Commande de démonstration</span>
+    </div>
+    <div class="suggestions">
+        <h2>Vous aimerez aussi</h2>
+        <a href="#detail-p9">Robe Élégante — 799 DH ↗</a>
+    </div>
+    <div class="avis">
+        <h2>Avis clients</h2>
+        <p>Aucun avis pour le moment.</p>
+    </div>
+</section>
+
+<section class="page" id="detail-p12">
+    <a href="#femme" class="back">← RETOUR AUX PRODUITS</a>
+    <div class="fiche-grille">
+        <div class="photo-principale">
+            <img src="Sac Signature.jpg.jpeg" alt="Sac">
+        </div>
+        <div class="fiche-info">
+            <p class="categorie-label">FEMME / ACCESSOIRE</p>
+            <h1>Sac Signature</h1>
+            <p class="prix-detail">649 DH</p>
+            <p class="description-detail">
+                Sac à main élégant et pratique.
+            </p>
+            <label>Taille</label>
+            <select>
+                <option>Taille unique</option>
+            </select>
+            <label>Couleur</label>
+            <select>
+                <option>Noir</option><option>Marron</option>
+            </select>
+            <label>Quantité</label>
+            <input type="number" min="1" value="1">
+            <p class="stock">✓ Disponible (démo)</p>
+            <a href="#panier" class="btn">AJOUTER AU PANIER ↗</a>
+            <a href="#commande" class="btn">ACHETER MAINTENANT ↗</a>
+        </div>
+    </div>
+    <div class="avantages">
+        <span>🚚 Livraison disponible</span>
+        <span>↩ Retours selon conditions</span>
+        <span>🔒 Commande de démonstration</span>
+    </div>
+    <div class="suggestions">
+        <h2>Vous aimerez aussi</h2>
+        <a href="#detail-p13">Escarpins Classic — 699 DH ↗</a>
+    </div>
+    <div class="avis">
+        <h2>Avis clients</h2>
+        <p>Aucun avis pour le moment.</p>
+    </div>
+</section>
+
+<section class="page" id="detail-p13">
+    <a href="#femme" class="back">← RETOUR AUX PRODUITS</a>
+    <div class="fiche-grille">
+        <div class="photo-principale">
+            <img src="Escarpins Classic.jpg.jpeg" alt="Escarpins">
+        </div>
+        <div class="fiche-info">
+            <p class="categorie-label">FEMME / CHAUSSURES</p>
+            <h1>Escarpins Classic</h1>
+            <p class="prix-detail">699 DH</p>
+            <p class="description-detail">
+                Escarpins classiques et élégants.
+            </p>
+            <label>Pointure</label>
+            <select>
+                <option>36</option><option>37</option>
+                <option>38</option><option>39</option>
+                <option>40</option>
+            </select>
+            <label>Couleur</label>
+            <select>
+                <option>Noir</option><option>Beige</option>
+            </select>
+            <label>Quantité</label>
+            <input type="number" min="1" value="1">
+            <p class="stock">✓ Disponible (démo)</p>
+            <a href="#panier" class="btn">AJOUTER AU PANIER ↗</a>
+            <a href="#commande" class="btn">ACHETER MAINTENANT ↗</a>
+        </div>
+    </div>
+    <div class="avantages">
+        <span>🚚 Livraison disponible</span>
+        <span>↩ Retours selon conditions</span>
+        <span>🔒 Commande de démonstration</span>
+    </div>
+    <div class="suggestions">
+        <h2>Vous aimerez aussi</h2>
+        <a href="#detail-p12">Sac Signature — 649 DH ↗</a>
+    </div>
+    <div class="avis">
+        <h2>Avis clients</h2>
+        <p>Aucun avis pour le moment.</p>
+    </div>
+</section>
+
+<section class="page" id="detail-p14">
+    <a href="#femme" class="back">← RETOUR AUX PRODUITS</a>
+    <div class="fiche-grille">
+        <div class="photo-principale">
+            <img src="Sneakers Premium.jpg.jpeg" alt="Sneakers">
+        </div>
+        <div class="fiche-info">
+            <p class="categorie-label">FEMME / CHAUSSURES</p>
+            <h1>Sneakers Premium</h1>
+            <p class="prix-detail">499 DH</p>
+            <p class="description-detail">
+                Sneakers au style minimaliste.
+            </p>
+            <label>Pointure</label>
+            <select>
+                <option>36</option><option>37</option>
+                <option>38</option><option>39</option>
+                <option>40</option>
+            </select>
+            <label>Couleur</label>
+            <select>
+                <option>Blanc</option><option>Noir</option>
+            </select>
+            <label>Quantité</label>
+            <input type="number" min="1" value="1">
+            <p class="stock">✓ Disponible (démo)</p>
+            <a href="#panier" class="btn">AJOUTER AU PANIER ↗</a>
+            <a href="#commande" class="btn">ACHETER MAINTENANT ↗</a>
+        </div>
+    </div>
+    <div class="avantages">
+        <span>🚚 Livraison disponible</span>
+        <span>↩ Retours selon conditions</span>
+        <span>🔒 Commande de démonstration</span>
+    </div>
+    <div class="suggestions">
+        <h2>Vous aimerez aussi</h2>
+        <a href="#detail-p13">Escarpins Classic — 699 DH ↗</a>
+    </div>
+    <div class="avis">
+        <h2>Avis clients</h2>
+        <p>Aucun avis pour le moment.</p>
+    </div>
+</section>
+
+<section class="page" id="detail-p15">
+    <a href="#femme" class="back">← RETOUR AUX PRODUITS</a>
+    <div class="fiche-grille">
+        <div class="photo-principale">
+            <img src="Manteau Élégancee.jpg.jpeg" alt="Manteau">
+        </div>
+        <div class="fiche-info">
+            <p class="categorie-label">FEMME / MANTEAU</p>
+            <h1>Manteau Élégance</h1>
+            <p class="prix-detail">1099 DH</p>
+            <p class="description-detail">
+                Manteau chic pour les saisons fraîches.
+            </p>
+            <label>Taille</label>
+            <select>
+                <option>S</option><option>M</option>
+                <option>L</option>
+            </select>
+            <label>Couleur</label>
+            <select>
+                <option>Beige</option><option>Noir</option>
+            </select>
+            <label>Quantité</label>
+            <input type="number" min="1" value="1">
+            <p class="stock">✓ Disponible (démo)</p>
+            <a href="#panier" class="btn">AJOUTER AU PANIER ↗</a>
+            <a href="#commande" class="btn">ACHETER MAINTENANT ↗</a>
+        </div>
+    </div>
+    <div class="avantages">
+        <span>🚚 Livraison disponible</span>
+        <span>↩ Retours selon conditions</span>
+        <span>🔒 Commande de démonstration</span>
+    </div>
+    <div class="suggestions">
+        <h2>Vous aimerez aussi</h2>
+        <a href="#detail-p10">Manteau Élégance — 599 DH ↗</a>
+    </div>
+    <div class="avis">
+        <h2>Avis clients</h2>
+        <p>Aucun avis pour le moment.</p>
+    </div>
+</section>
+
+<section class="page" id="detail-p16">
+    <a href="#femme" class="back">← RETOUR AUX PRODUITS</a>
+    <div class="fiche-grille">
+        <div class="photo-principale">
+            <img src="Chemisier Satin.jpg.jpeg" alt="Chemisier">
+        </div>
+        <div class="fiche-info">
+            <p class="categorie-label">FEMME / CHEMISIER</p>
+            <h1>Chemisier Satin</h1>
+            <p class="prix-detail">349 DH</p>
+            <p class="description-detail">
+                Chemisier élégant pour une tenue raffinée.
+            </p>
+            <label>Taille</label>
+            <select>
+                <option>S</option><option>M</option>
+                <option>L</option>
+            </select>
+            <label>Couleur</label>
+            <select>
+                <option>Blanc</option><option>Noir</option>
+            </select>
+            <label>Quantité</label>
+            <input type="number" min="1" value="1">
+            <p class="stock">✓ Disponible (démo)</p>
+            <a href="#panier" class="btn">AJOUTER AU PANIER ↗</a>
+            <a href="#commande" class="btn">ACHETER MAINTENANT ↗</a>
+        </div>
+    </div>
+    <div class="avantages">
+        <span>🚚 Livraison disponible</span>
+        <span>↩ Retours selon conditions</span>
+        <span>🔒 Commande de démonstration</span>
+    </div>
+    <div class="suggestions">
+        <h2>Vous aimerez aussi</h2>
+        <a href="#detail-p11">Ensemble Chic — 899 DH ↗</a>
+    </div>
+    <div class="avis">
+        <h2>Avis clients</h2>
+        <p>Aucun avis pour le moment.</p>
+    </div>
+</section>
+
+<section class="page" id="detail-p17">
+    <a href="#enfant" class="back">← RETOUR AUX PRODUITS</a>
+    <div class="fiche-grille">
+        <div class="photo-principale">
+            <img src="Pull Mini Classic.jpg.jpeg" alt="Pull">
+        </div>
+        <div class="fiche-info">
+            <p class="categorie-label">ENFANT / PULL</p>
+            <h1>Pull Mini Classic</h1>
+            <p class="prix-detail">199 DH</p>
+            <p class="description-detail">
+                Pull classique et confortable pour enfant.
+            </p>
+            <label>Taille</label>
+            <select>
+                <option>4 ans</option><option>6 ans</option>
+                <option>8 ans</option><option>10 ans</option>
+            </select>
+            <label>Couleur</label>
+            <select>
+                <option>Beige</option><option>Bleu</option>
+            </select>
+            <label>Quantité</label>
+            <input type="number" min="1" value="1">
+            <p class="stock">✓ Disponible (démo)</p>
+            <a href="#panier" class="btn">AJOUTER AU PANIER ↗</a>
+            <a href="#commande" class="btn">ACHETER MAINTENANT ↗</a>
+        </div>
+    </div>
+    <div class="avantages">
+        <span>🚚 Livraison disponible</span>
+        <span>↩ Retours selon conditions</span>
+        <span>🔒 Commande de démonstration</span>
+    </div>
+    <div class="suggestions">
+        <h2>Vous aimerez aussi</h2>
+        <a href="#detail-p20">Mini Jacket — 399 DH ↗</a>
+    </div>
+    <div class="avis">
+        <h2>Avis clients</h2>
+        <p>Aucun avis pour le moment.</p>
+    </div>
+</section>
+
+<section class="page" id="detail-p18">
+    <a href="#enfant" class="back">← RETOUR AUX PRODUITS</a>
+    <div class="fiche-grille">
+        <div class="photo-principale">
+            <img src="Kids Mocassins.jpg.jpeg" alt="Mocassins">
+        </div>
+        <div class="fiche-info">
+            <p class="categorie-label">ENFANT / CHAUSSURES</p>
+            <h1>Kids Mocassins</h1>
+            <p class="prix-detail">349 DH</p>
+            <p class="description-detail">
+                Mocassins classiques pour enfant.
+            </p>
+            <label>Pointure</label>
+            <select>
+                <option>28</option><option>30</option>
+                <option>32</option><option>34</option>
+            </select>
+            <label>Couleur</label>
+            <select>
+                <option>Noir</option><option>Marron</option>
+            </select>
+            <label>Quantité</label>
+            <input type="number" min="1" value="1">
+            <p class="stock">✓ Disponible (démo)</p>
+            <a href="#panier" class="btn">AJOUTER AU PANIER ↗</a>
+            <a href="#commande" class="btn">ACHETER MAINTENANT ↗</a>
+        </div>
+    </div>
+    <div class="avantages">
+        <span>🚚 Livraison disponible</span>
+        <span>↩ Retours selon conditions</span>
+        <span>🔒 Commande de démonstration</span>
+    </div>
+    <div class="suggestions">
+        <h2>Vous aimerez aussi</h2>
+        <a href="#detail-p20">Mini Jacket — 399 DH ↗</a>
+    </div>
+    <div class="avis">
+        <h2>Avis clients</h2>
+        <p>Aucun avis pour le moment.</p>
+    </div>
+</section>
+
+<section class="page" id="detail-p19">
+    <a href="#enfant" class="back">← RETOUR AUX PRODUITS</a>
+    <div class="fiche-grille">
+        <div class="photo-principale">
+            <img src="Robe Princesse.jpg.jpeg" alt="Robe">
+        </div>
+        <div class="fiche-info">
+            <p class="categorie-label">ENFANT / ROBE</p>
+            <h1>Robe Princesse</h1>
+            <p class="prix-detail">299 DH</p>
+            <p class="description-detail">
+                Robe élégante pour les occasions spéciales.
+            </p>
+            <label>Taille</label>
+            <select>
+                <option>4 ans</option><option>6 ans</option>
+                <option>8 ans</option><option>10 ans</option>
+            </select>
+            <label>Couleur</label>
+            <select>
+                <option>Rose</option><option>Blanc</option>
+            </select>
+            <label>Quantité</label>
+            <input type="number" min="1" value="1">
+            <p class="stock">✓ Disponible (démo)</p>
+            <a href="#panier" class="btn">AJOUTER AU PANIER ↗</a>
+            <a href="#commande" class="btn">ACHETER MAINTENANT ↗</a>
+        </div>
+    </div>
+    <div class="avantages">
+        <span>🚚 Livraison disponible</span>
+        <span>↩ Retours selon conditions</span>
+        <span>🔒 Commande de démonstration</span>
+    </div>
+    <div class="suggestions">
+        <h2>Vous aimerez aussi</h2>
+        <a href="#detail-p17">Pull Mini Classic — 199 DH ↗</a>
+    </div>
+    <div class="avis">
+        <h2>Avis clients</h2>
+        <p>Aucun avis pour le moment.</p>
+    </div>
+</section>
+
+<section class="page" id="detail-p20">
+    <a href="#enfant" class="back">← RETOUR AUX PRODUITS</a>
+    <div class="fiche-grille">
+        <div class="photo-principale">
+            <img src="Mini Jacket.jpg.jpeg" alt="Veste">
+        </div>
+        <div class="fiche-info">
+            <p class="categorie-label">ENFANT / VESTE</p>
+            <h1>Mini Jacket</h1>
+            <p class="prix-detail">399 DH</p>
+            <p class="description-detail">
+                Veste classique et élégante pour enfant.
+            </p>
+            <label>Taille</label>
+            <select>
+                <option>4 ans</option><option>6 ans</option>
+                <option>8 ans</option><option>10 ans</option>
+            </select>
+            <label>Couleur</label>
+            <select>
+                <option>Noir</option><option>Bleu marine</option>
+            </select>
+            <label>Quantité</label>
+            <input type="number" min="1" value="1">
+            <p class="stock">✓ Disponible (démo)</p>
+            <a href="#panier" class="btn">AJOUTER AU PANIER ↗</a>
+            <a href="#commande" class="btn">ACHETER MAINTENANT ↗</a>
+        </div>
+    </div>
+    <div class="avantages">
+        <span>🚚 Livraison disponible</span>
+        <span>↩ Retours selon conditions</span>
+        <span>🔒 Commande de démonstration</span>
+    </div>
+    <div class="suggestions">
+        <h2>Vous aimerez aussi</h2>
+        <a href="#detail-p17">Pull Mini Classic — 199 DH ↗</a>
+    </div>
+    <div class="avis">
+        <h2>Avis clients</h2>
+        <p>Aucun avis pour le moment.</p>
+    </div>
+</section>
+
+<section class="page compte" id="panier">
+    <a href="#home" class="back">← RETOUR À LA BOUTIQUE</a>
+
+    <h1>Mon panier</h1>
+
+    <p class="description-detail">
+        Votre espace panier VÉNTO CLASSIC.
+    </p>
+
+    <p class="note">
+        Version de démonstration : les produits sélectionnés
+        ne sont pas enregistrés automatiquement.
+        Vous pouvez continuer vers le formulaire de commande.
+    </p>
+
+    <a href="#commande" class="btn">
+        PASSER LA COMMANDE ↗
+    </a>
+</section>
+
+<section class="page" id="commande">
+
+    <a href="#home" class="back">← RETOUR À LA BOUTIQUE</a>
+
+    <h1>Finaliser la commande</h1>
+
+    <p class="description-detail">
+        Remplissez vos informations pour simuler une commande.
+        Aucun paiement réel ne sera effectué.
+    </p>
+
+    <form class="formulaire" action="#confirmation">
+
+        <div class="champ">
+            <label>Nom complet</label>
+            <input type="text" placeholder="Votre nom" required>
+        </div>
+
+        <div class="champ">
+            <label>Téléphone</label>
+            <input type="tel" placeholder="06..." required>
+        </div>
+
+        <div class="champ">
+            <label>Adresse e-mail</label>
+            <input type="email" placeholder="exemple@gmail.com" required>
+        </div>
+
+        <div class="champ">
+            <label>Ville</label>
+            <input type="text" placeholder="Casablanca" required>
+        </div>
+
+        <div class="champ">
+            <label>Produit choisi</label>
+            <select required>
+                <option value="">Choisir un produit</option>
+                <option>Blazer Classic — 899 DH</option>
+                <option>Chemise Oxford — 299 DH</option>
+                <option>Pantalon Tailored — 449 DH</option>
+                <option>Mocassins Leather — 699 DH</option>
+                <option>Chelsea Boots — 799 DH</option>
+                <option>Pull Essential — 399 DH</option>
+                <option>Sneakers Minimal — 549 DH</option>
+                <option>Veste Suède — 1199 DH</option>
+                <option>Robe Élégante — 799 DH</option>
+                <option>Manteau Élégance — 599 DH</option>
+                <option>Ensemble Chic — 899 DH</option>
+                <option>Sac Signature — 649 DH</option>
+                <option>Escarpins Classic — 699 DH</option>
+                <option>Sneakers Premium — 499 DH</option>
+                <option>Manteau Élégance — 1099 DH</option>
+                <option>Chemisier Satin — 349 DH</option>
+                <option>Pull Mini Classic — 199 DH</option>
+                <option>Kids Mocassins — 349 DH</option>
+                <option>Robe Princesse — 299 DH</option>
+                <option>Mini Jacket — 399 DH</option>
+            </select>
+        </div>
+
+        <div class="champ">
+            <label>Taille / Pointure</label>
+            <input type="text" placeholder="M ou 42" required>
+        </div>
+
+        <div class="champ">
+            <label>Couleur</label>
+            <input type="text" placeholder="Noir, blanc..." required>
+        </div>
+
+        <div class="champ">
+            <label>Quantité</label>
+            <input type="number" min="1" value="1" required>
+        </div>
+
+        <div class="champ full">
+            <label>Adresse de livraison</label>
+            <textarea rows="4" required
+                placeholder="Votre adresse complète"></textarea>
+        </div>
+
+        <div class="champ full">
+            <label>Mode de paiement</label>
+            <select required>
+                <option>Paiement à la livraison (démo)</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn">
+            VALIDER LE FORMULAIRE
+        </button>
+    </form>
+
+    <p class="note">
+        Site de démonstration : aucune commande
+        n'est enregistrée et aucun paiement n'est effectué.
+    </p>
+</section>
+
+<section class="page compte" id="confirmation">
+    <h1>Formulaire terminé</h1>
+
+    <p class="description-detail">
+        Merci d'avoir testé VÉNTO CLASSIC.
+        Cette confirmation est une simulation.
+        Aucune commande n'a été envoyée.
+    </p>
+
+    <a href="#home" class="btn">
+        RETOUR À LA BOUTIQUE
+    </a>
+</section>
+
+<section class="page compte" id="inscription">
+
+    <a href="#home" class="back">← RETOUR À LA BOUTIQUE</a>
+
+    <h1>Créer un compte</h1>
+
+    <form action="#connexion">
+
+        <div class="champ">
+            <label>Nom complet</label>
+            <input type="text"
+                   placeholder="Votre nom complet"
+                   autocomplete="name"
+                   required>
+        </div>
+
+        <div class="champ">
+            <label>Adresse e-mail</label>
+            <input type="email"
+                   placeholder="exemple@gmail.com"
+                   autocomplete="email"
+                   required>
+        </div>
+
+        <div class="champ">
+            <label>Mot de passe</label>
+            <input type="password"
+                   placeholder="Votre mot de passe"
+                   minlength="8"
+                   autocomplete="new-password"
+                   required>
+        </div>
+
+        <div class="champ">
+            <label>Confirmer le mot de passe</label>
+            <input type="password"
+                   placeholder="Confirmer le mot de passe"
+                   minlength="8"
+                   autocomplete="new-password"
+                   required>
+        </div>
+
+        <button type="submit" class="btn">
+            CRÉER MON COMPTE
+        </button>
+    </form>
+
+    <p>
+        Déjà un compte ?
+        <a href="#connexion">Se connecter</a>
+    </p>
+
+    <p class="note">
+        Démonstration uniquement : les informations
+        ne sont pas enregistrées et les mots de passe
+        ne sont pas vérifiés.
+    </p>
+</section>
+
+<section class="page compte" id="connexion">
+
+    <a href="#home" class="back">← RETOUR À LA BOUTIQUE</a>
+
+    <h1>Connexion</h1>
+
+    <form action="#home">
+
+        <div class="champ">
+            <label>Adresse e-mail</label>
+            <input type="email"
+                   placeholder="Votre adresse e-mail"
+                   autocomplete="email"
+                   required>
+        </div>
+
+        <div class="champ">
+            <label>Mot de passe</label>
+            <input type="password"
+                   placeholder="Votre mot de passe"
+                   autocomplete="current-password"
+                   required>
+        </div>
+
+        <button type="submit" class="btn">
+            SE CONNECTER
+        </button>
+    </form>
+
+    <p>
+        Vous n'avez pas de compte ?
+        <a href="#inscription">Créer un compte</a>
+    </p>
+
+    <p class="note">
+        Connexion de démonstration uniquement.
+        N'utilisez pas votre vrai mot de passe.
+    </p>
+</section>
+
+</main>
+
+<footer>
+    <div class="footer-content">
+
+        <div>
+            <h2>VÉNTO.</h2>
+            <p>TIMELESS ELEGANCE.</p>
+            <p>La mode classique pour tous.</p>
+        </div>
+
+        <div class="footer-links">
+            <h3>COLLECTIONS</h3>
+            <a href="#homme">Homme</a>
+            <a href="#femme">Femme</a>
+            <a href="#enfant">Enfant</a>
+        </div>
+
+        <div class="footer-links">
+            <h3>INFORMATIONS</h3>
+            <a href="#home">Accueil</a>
+            <a href="#commande">Commande</a>
+            <a href="#inscription">Créer un compte</a>
+            <a href="#connexion">Connexion</a>
+        </div>
+
+    </div>
+
+    <div class="copyright">
+        © 2026 VÉNTO CLASSIC — ALL RIGHTS RESERVED.
+    </div>
+</footer>
+
+</body>
+</html>
